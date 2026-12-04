@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Crescent House Apothecary"><defs>
+<mask id="moonCut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+  <rect width="200" height="200" fill="#fff"/>
+  <circle cx="128" cy="72" r="70" fill="#000"/>
+  <path d="M62 104L112 60L162 104H150V166H74V104Z" fill="#000" stroke="#000" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M136 70H149V95L136 84Z" fill="#000" stroke="#000" stroke-width="14" stroke-linejoin="round"/>
+  <rect x="150" y="96" width="60" height="110" fill="#000"/>
+  <rect x="0" y="169" width="200" height="40" fill="#000"/>
+</mask>
+<mask id="houseCut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+  <rect width="200" height="200" fill="#fff"/>
+  <path d="M101 166V140A11 11 0 0 1 123 140V166Z" fill="#000"/>
+  <circle cx="112" cy="108" r="9" fill="#000"/>
+</mask>
+<mask id="winMoon" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+  <rect width="200" height="200" fill="#fff"/><circle cx="115.2" cy="105.4" r="5.6" fill="#000"/>
+</mask>
+</defs>
+<g fill="#6E1423">
+  <circle cx="98" cy="104" r="84" mask="url(#moonCut)"/>
+  <g mask="url(#houseCut)"><path d="M62 104L112 60L162 104H150V166H74V104Z"/><path d="M136 70H149V95L136 84Z"/></g>
+  <circle cx="112" cy="108" r="5.8" mask="url(#winMoon)"/>
+  <path d="M170 19C172.42 27.58 172.42 27.58 181 30C172.42 32.42 172.42 32.42 170 41C167.58 32.42 167.58 32.42 159 30C167.58 27.58 167.58 27.58 170 19Z"/><path d="M186 52.5C187.21 56.79 187.21 56.79 191.5 58C187.21 59.21 187.21 59.21 186 63.5C184.79 59.21 184.79 59.21 180.5 58C184.79 56.79 184.79 56.79 186 52.5Z"/><path d="M150 15.5C150.99 19.01 150.99 19.01 154.5 20C150.99 20.99 150.99 20.99 150 24.5C149.01 20.99 149.01 20.99 145.5 20C149.01 19.01 149.01 19.01 150 15.5Z"/>
+  <rect x="30" y="172" width="148" height="4" rx="2"/>
+</g></svg>
