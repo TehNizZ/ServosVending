@@ -8,9 +8,9 @@
    VOICE warm, grounded, quietly mystical · IDEA a crimson-and-gold apothecary by day that opens onto a moonlit garden
    COLOUR parchment, crimson, antique gold → plum dusk → deep garden green · TYPE Cardo (display) + Lora (text), self-hosted
    LAYOUT mobile-first; carousel for services; layered parallax frame around the shop */
-:root{color-scheme:light;--bg:#F4EADB;--bg2:#EBDDC8;--card:#FBF6EC;--card2:#F3E9D8;--ink:#23121A;--soft:#47303A;--mute:#654B53;--acc:#7A1626;--accH:#5A0F1C;--gold:#8E6526;--line:rgba(122,22,38,.16);--hdr:#F4EADBF5;--shadow:rgba(74,24,30,.16);--btn:#7A1626;--btnH:#5A0F1C;--btnT:#FBF1E2;--cardo:"Cardo",Georgia,"Times New Roman",serif;--lora:"Lora",Georgia,serif;--cr:#7A1626;--cr2:#4E0E19;--gd:#B8893A;--gd2:#D9B56A;--plum:#2E1A38;--grn:#132A1E;--grn2:#0D1D15}
-:root[data-theme=dark]{color-scheme:dark;--bg:#170E12;--bg2:#211419;--card:#2B1B21;--card2:#25161C;--ink:#F3E7D9;--soft:#DECBBC;--mute:#C1AA9C;--acc:#D9AE62;--accH:#EBC77F;--gold:#D2A85A;--line:rgba(217,174,98,.2);--hdr:#170E12F5;--shadow:rgba(0,0,0,.4);--btn:#8E1F30;--btnH:#A3283B;--btnT:#FBF1E2}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#170E12;--bg2:#211419;--card:#2B1B21;--card2:#25161C;--ink:#F3E7D9;--soft:#DECBBC;--mute:#C1AA9C;--acc:#D9AE62;--accH:#EBC77F;--gold:#D2A85A;--line:rgba(217,174,98,.2);--hdr:#170E12F5;--shadow:rgba(0,0,0,.4);--btn:#8E1F30;--btnH:#A3283B;--btnT:#FBF1E2}}
+:root{color-scheme:light;--j0:#F4EADB;--j1:#F3E6DC;--j2:#F4E8E2;--j3:#F2E4E6;--j4:#ECE5F0;--j5:#E5E7F2;--j6:#E3EAEF;--j7:#E2ECE8;--j8:#E1EADF;--d1:#A497B8;--d2:#4A4470;--night:#20283F;--bg:#F4EADB;--bg2:#EBDDC8;--card:#FBF6EC;--card2:#F3E9D8;--ink:#23121A;--soft:#47303A;--mute:#654B53;--acc:#7A1626;--accH:#5A0F1C;--gold:#8E6526;--line:rgba(122,22,38,.16);--hdr:#F4EADBF5;--shadow:rgba(74,24,30,.16);--btn:#7A1626;--btnH:#5A0F1C;--btnT:#FBF1E2;--cardo:"Cardo",Georgia,"Times New Roman",serif;--lora:"Lora",Georgia,serif;--cr:#7A1626;--cr2:#4E0E19;--gd:#B8893A;--gd2:#D9B56A;--plum:#2E1A38;--grn:#132A1E;--grn2:#0D1D15}
+:root[data-theme=dark]{color-scheme:dark;--j0:#170E12;--j1:#1B0F17;--j2:#1E1019;--j3:#1E1225;--j4:#1A1531;--j5:#141B34;--j6:#11202F;--j7:#10252A;--j8:#0F2624;--d1:#2A2246;--d2:#211F3E;--night:#19243A;--bg:#170E12;--bg2:#211419;--card:#2B1B21;--card2:#25161C;--ink:#F3E7D9;--soft:#DECBBC;--mute:#C1AA9C;--acc:#D9AE62;--accH:#EBC77F;--gold:#D2A85A;--line:rgba(217,174,98,.2);--hdr:#170E12F5;--shadow:rgba(0,0,0,.4);--btn:#8E1F30;--btnH:#A3283B;--btnT:#FBF1E2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--j0:#170E12;--j1:#1B0F17;--j2:#1E1019;--j3:#1E1225;--j4:#1A1531;--j5:#141B34;--j6:#11202F;--j7:#10252A;--j8:#0F2624;--d1:#2A2246;--d2:#211F3E;--night:#19243A;--bg:#170E12;--bg2:#211419;--card:#2B1B21;--card2:#25161C;--ink:#F3E7D9;--soft:#DECBBC;--mute:#C1AA9C;--acc:#D9AE62;--accH:#EBC77F;--gold:#D2A85A;--line:rgba(217,174,98,.2);--hdr:#170E12F5;--shadow:rgba(0,0,0,.4);--btn:#8E1F30;--btnH:#A3283B;--btnT:#FBF1E2}}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 var(--lora);overflow-x:clip;padding-bottom:78px}
@@ -154,8 +154,8 @@ p{margin:0}
 
 /* healer */
 .about{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:1080px;margin:0 auto;align-items:center}
-.kwrap{position:relative;width:100%;max-width:330px;margin:0 auto;aspect-ratio:4/5;border-radius:170px 170px 20px 20px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#E4F0EC 0%,#BFD8D0 52%,#97BDB2 100%);box-shadow:0 0 0 8px var(--bg),0 0 0 9px rgba(184,137,58,.55),0 22px 50px var(--shadow)}
-.kwrap img{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom center}
+.kwrap{position:relative;width:100%;max-width:330px;margin:0 auto;aspect-ratio:4/5;border-radius:170px 170px 20px 20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#F1D9CF 0%,#DDB3A8 45%,#B98478 100%);box-shadow:0 0 0 8px var(--bg),0 0 0 9px rgba(184,137,58,.55),0 22px 50px var(--shadow)}
+.kwrap img{position:absolute;left:50%;top:-.5%;width:116%;max-width:none;height:auto;transform:translateX(-50%)}
 .voice{font:italic 400 22px/1.5 var(--cardo);color:var(--acc)!important;margin-top:14px}
 
 /* steps */
@@ -314,3 +314,62 @@ footer{background:linear-gradient(180deg,#4E0E19 0%,#34101A 60%,#25101A 100%);co
   .sbody{padding:44px 48px 40px}
   .steps .box{width:100%}
 }
+
+/* ---------- colour journey down the page ---------- */
+.zone.light{background:none}
+#top{background:linear-gradient(180deg,var(--j0),var(--j1))}
+#services{background:linear-gradient(180deg,var(--j2),var(--j3))}
+#book{background:linear-gradient(180deg,var(--j3),var(--j4))}
+#about{background:linear-gradient(180deg,var(--j4),var(--j5))}
+#expect{background:linear-gradient(180deg,var(--j5),var(--j6))}
+#stories{background:linear-gradient(180deg,var(--j6),var(--j7))}
+#faq{background:linear-gradient(180deg,var(--j7),var(--j8))}
+.dusk,:root[data-theme=dark] .dusk{background:linear-gradient(180deg,var(--j8) 0%,var(--d1) 40%,var(--d2) 72%,var(--night) 100%)}
+.zone.dark{background:linear-gradient(180deg,var(--night) 0%,#1B2E2C 22%,var(--grn) 48%,var(--grn2) 100%)}
+/* the contact section closes the page on wine, flowing from the shop cap into the footer */
+.zone.dark.wine{background:#4E0E19}
+.wine #contact{padding-top:64px}
+footer{background:linear-gradient(180deg,#4E0E19 0%,#34101A 55%,#25101A 100%)}
+/* footer seam: the cap starts on exactly the scallop colour; its gold glow sits lower so the edge stays flat */
+.shopCap{background:linear-gradient(180deg,#8A4526 0%,#8A4526 6%,#7A2A22 32%,#6E1423 62%,#4E0E19 100%)}
+.shopCap::after{top:14px;background:radial-gradient(55% 90% at 50% 0,rgba(210,168,90,.18),transparent 70%)}
+
+/* ---------- soft dividers between main sections ---------- */
+.sep{position:relative;height:0;z-index:2}
+.sep::before{content:"";position:absolute;left:50%;top:0;width:min(560px,72%);height:1px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(184,137,58,.55) 22%,rgba(184,137,58,.55) 78%,transparent)}
+.sep::after{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;background:var(--gd);opacity:.8;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+
+/* ---------- hero: soft colour flourishes and a faded pattern ---------- */
+#top{background:
+    radial-gradient(40% 50% at 6% 16%,rgba(196,120,150,.14),transparent 70%),
+    radial-gradient(36% 46% at 96% 20%,rgba(140,120,200,.13),transparent 70%),
+    radial-gradient(46% 40% at 50% 104%,rgba(184,137,58,.10),transparent 70%),
+    linear-gradient(180deg,var(--j0),var(--j1))}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27240%27%20height%3D%27240%27%20viewBox%3D%270%200%20240%20240%27%3E%3Cg%20fill%3D%27%237A1626%27%3E%3Cmask%20id%3D%27a%27%3E%3Crect%20width%3D%27240%27%20height%3D%27240%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%2766%27%20cy%3D%2752%27%20r%3D%2717%27/%3E%3C/mask%3E%3Ccircle%20cx%3D%2758%27%20cy%3D%2760%27%20r%3D%2719%27%20mask%3D%27url%28%23a%29%27/%3E%3Cpath%20d%3D%27M180%20166c1.5%206%203%207.5%209%209-6%201.5-7.5%203-9%209-1.5-6-3-7.5-9-9%206-1.5%207.5-3%209-9z%27/%3E%3Cpath%20d%3D%27M120%20108c1%204%202%205%206%206-4%201-5%202-6%206-1-4-2-5-6-6%204-1%205-2%206-6z%27/%3E%3Cpath%20d%3D%27M190%2040v34M190%2050l-6-6M190%2058l6-6M190%2066l-6-6%27%20stroke%3D%27%237A1626%27%20stroke-width%3D%271.6%27%20fill%3D%27none%27/%3E%3Cpath%20d%3D%27M50%20170h12v6c8%204%2010%2010%2010%2016%200%2010-8%2014-16%2014s-16-4-16-14c0-6%202-12%2010-16z%27%20fill%3D%27none%27%20stroke%3D%27%237A1626%27%20stroke-width%3D%271.6%27/%3E%3C/g%3E%3C/svg%3E") 0 0/240px;opacity:.1;
+  -webkit-mask-image:radial-gradient(70% 62% at 50% 40%,transparent 40%,#000 100%),linear-gradient(180deg,#000 30%,transparent 92%);
+  -webkit-mask-composite:source-in;mask-image:radial-gradient(70% 62% at 50% 40%,transparent 40%,#000 100%),linear-gradient(180deg,#000 30%,transparent 92%);mask-composite:intersect}
+:root[data-theme=dark] .hero::after{filter:invert(1);opacity:.07}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero::after{filter:invert(1);opacity:.07}}
+
+/* ---------- services: fade the wallpaper in and out ---------- */
+.svcSec::before{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 70%,transparent 100%)}
+
+/* ---------- Kristina: ring drawn with an outline so it works on any background ---------- */
+.kwrap{box-shadow:0 22px 50px var(--shadow);outline:1px solid rgba(184,137,58,.55);outline-offset:8px}
+
+/* ---------- mobile menu: quick eased open and close ---------- */
+@media (max-width:1079px){
+  #menu{display:flex;max-height:0;opacity:0;transform:translateY(-6px);visibility:hidden;overflow:hidden;padding-top:0;padding-bottom:0;border-top-color:transparent;
+    transition:max-height .28s cubic-bezier(.2,.7,.2,1),opacity .2s ease,transform .28s cubic-bezier(.2,.7,.2,1),padding .28s,visibility 0s linear .28s}
+  #menu.open{display:flex;max-height:min(80vh,560px);opacity:1;transform:none;visibility:visible;padding-top:4px;padding-bottom:20px;border-top-color:var(--line);transition-delay:0s}
+}
+@media (prefers-reduced-motion:reduce){#menu{transition:none}}
+
+/* carousel arrows keep their size next to a long row of dots */
+.carCtl .iconBtn{flex:0 0 auto}
+
+/* ---------- light / dark: short eased cross-fade ---------- */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+html.themeFade,html.themeFade *{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease!important}

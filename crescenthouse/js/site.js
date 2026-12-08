@@ -15,10 +15,17 @@
       b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     });
   };
-  toggles.forEach((b) => b.addEventListener("click", () => {
+  const flip = () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("ch-theme", root.dataset.theme); } catch (e) { /* storage unavailable */ }
     paintToggles();
+  };
+  let fadeT = 0;
+  toggles.forEach((b) => b.addEventListener("click", () => {
+    if (reduce) return flip();
+    if (document.startViewTransition) { document.startViewTransition(flip); return; }   // smooth cross-fade where supported
+    root.classList.add("themeFade"); flip();                                             // fallback: ease colours
+    clearTimeout(fadeT); fadeT = setTimeout(() => root.classList.remove("themeFade"), 450);
   }));
   paintToggles();
 
@@ -46,6 +53,8 @@
   const first = 5, open = [2, 3, 4, 6], nDays = 31;
   const times = ["10:00 AM", "11:30 AM", "1:00 PM", "2:30 PM", "4:00 PM", "6:00 PM"];
   const st = { svc: 0, opt: 1, day: 7, time: 2 };
+  const qs = new URLSearchParams(location.search);
+  if (qs.has("svc")) { st.svc = Math.max(0, Math.min(S.length - 1, +qs.get("svc") || 0)); st.opt = Math.max(0, +qs.get("opt") || 0); }
   const esc = (t) => t.replace(/&/g, "&amp;");
   const chip = (cls, on, attr, html) => `<button type="button" class="chip ${cls}${on ? " on" : ""}" aria-pressed="${on}" ${attr}>${html}</button>`;
 

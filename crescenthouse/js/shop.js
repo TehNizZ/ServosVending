@@ -6,7 +6,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const CART_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
-  const ARROW = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d === "prev" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}"/></svg>`;
+  const ARROW = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d === "prev" ? "M14.5 5 8 12l6.5 7" : "M9.5 5 16 12l-6.5 7"}"/></svg>`;
   const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>';
 
   let shop = null, money = (n) => `$${n}`;
@@ -75,17 +75,17 @@
   };
 
   /* ---------- carousel: desktop pages of 3, tablet 2, phone 1 per swipe ---------- */
-  function carousel(host, items) {
-    host.innerHTML = `<ul class="prail" role="list">${items.map((p) => card(p, shop.products.indexOf(p))).join("")}</ul>
-      <div class="carNav"><button type="button" class="arrow prev" aria-label="Previous products">${ARROW("prev")}</button>
-      <div class="pdots" role="group" aria-label="Product pages"></div><button type="button" class="arrow next" aria-label="Next products">${ARROW("next")}</button></div>`;
+  function carousel(host, items, noun = "products") {
+    const list = typeof items === "string" ? items : items.map((p) => card(p, shop.products.indexOf(p))).join("");
+    host.innerHTML = `<ul class="prail" role="list">${list}</ul>
+      <div class="carCtl carNav"><button type="button" class="iconBtn prev" aria-label="Previous ${noun}">${ARROW("prev")}</button>
+      <div class="pdots" role="group" aria-label="Pages"></div><button type="button" class="iconBtn next" aria-label="Next ${noun}">${ARROW("next")}</button></div>`;
     const rail = $(".prail", host), lis = [...rail.children], dotsBox = $(".pdots", host), prev = $(".prev", host), next = $(".next", host);
     let per = 1, pages = 1, page = 0, anim = 0;
     const perView = () => parseInt(getComputedStyle(rail).getPropertyValue("--per"), 10) || 1;
     const startOf = (pg) => (lis[pg * per] ? lis[pg * per].offsetLeft - lis[0].offsetLeft : 0);
     const maxLeft = () => rail.scrollWidth - rail.clientWidth;
     const paint = () => {
-      prev.disabled = page <= 0; next.disabled = page >= pages - 1;
       if (pages > 8) dotsBox.innerHTML = `<span class="pcount" aria-live="polite">${page + 1} / ${pages}</span>`;
       else [...dotsBox.children].forEach((d, k) => d.setAttribute("aria-current", k === page ? "true" : "false"));
     };
@@ -101,7 +101,7 @@
     };
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const go = (pg) => {
-      page = Math.max(0, Math.min(pages - 1, pg)); paint();
+      page = ((pg % pages) + pages) % pages; paint();
       const to = Math.min(startOf(page), maxLeft()), from = rail.scrollLeft;
       cancelAnimationFrame(anim);
       if (reduce || Math.abs(to - from) < 2) { rail.scrollLeft = to; return; }
@@ -250,6 +250,23 @@
   }
 
   /* ---------- boot ---------- */
+  /* ---------- service pages: option chips update price and the booking link ---------- */
+  const svcPage = document.querySelector("[data-svc-page]");
+  if (svcPage) {
+    const book = svcPage.querySelector("#sBook");
+    const sync = () => {
+      const r = svcPage.querySelector('.chips input:checked'); if (!r) return;
+      svcPage.querySelector("#sPrice").textContent = r.dataset.price;
+      svcPage.querySelector("#sLen").textContent = svcPage.querySelector(`label[for="${r.id}"]`).firstChild.textContent.trim();
+      book.href = book.getAttribute("href").replace(/opt=\d+/, `opt=${r.value}`);
+    };
+    svcPage.addEventListener("change", sync); sync();
+  }
+  document.querySelectorAll("[data-static-carousel]").forEach((host) => {
+    const tpl = host.querySelector("template");
+    if (tpl) carousel(host, tpl.innerHTML, "sessions");
+  });
+
   const boot = async () => {
     const car = document.querySelector("[data-shop-carousel]");
     const page = document.querySelector("[data-product-page]");
@@ -265,6 +282,7 @@
     }
     if (page) productPage(page);
     window.__shop = shop;
+    window.__shopCarousel = carousel;
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
