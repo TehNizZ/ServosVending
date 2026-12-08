@@ -7,7 +7,7 @@
     radial-gradient(90% 70% at 82% 92%,var(--t2),transparent 70%),
     radial-gradient(130% 100% at 50% 30%,var(--t1),var(--t3));
   border:1px solid rgba(80,50,40,.16);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px rgba(40,20,20,.16),0 2px 6px rgba(40,20,20,.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 12px -2px rgba(40,20,20,.16),0 1px 3px rgba(40,20,20,.1);
   transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s;color:#1c1416}
 .pcard::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 45%,transparent 60%);mix-blend-mode:soft-light}
@@ -19,9 +19,7 @@
 .pcard .shot.photo img{object-fit:cover;border-radius:14px;filter:none;box-shadow:0 8px 18px rgba(40,20,20,.2)}
 .pcard .info{position:absolute;left:0;right:0;bottom:0;height:33.333%;z-index:2;display:grid;grid-template-rows:auto auto auto 1fr;
   padding:clamp(10px,4.2%,18px) clamp(12px,5.5%,22px) clamp(10px,4.6%,18px);
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.035) 1px 2px,rgba(255,255,255,0) 2px 4px),
-    linear-gradient(180deg,#F3F3F1 0%,#DADBD8 38%,#C9CAC6 62%,#E4E4E1 100%);
+  background:linear-gradient(180deg,#F4F4F2 0%,#E1E2DF 40%,#D2D3CF 64%,#E8E8E5 100%);
   border-top:1px solid rgba(255,255,255,.85);box-shadow:0 -1px 0 rgba(0,0,0,.08)}
 .pcard h3{margin:0;font:700 clamp(18px,1.15vw + 9px,24px)/1.12 var(--cardo,Georgia,serif);color:#111;letter-spacing:0;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -36,24 +34,24 @@
 .pcard .price{font:600 clamp(15px,.4vw + 13px,19px) var(--lora,Georgia,serif);color:#111}
 .pcard .size{font-size:.86em;font-weight:400;color:#4a4144;margin-left:8px}
 .pcard .soldTag{font:600 12px var(--lora,Georgia,serif);letter-spacing:.14em;text-transform:uppercase;color:#7A1626}
-.cartBtn{position:relative;z-index:4;flex:0 0 auto;width:46px;height:46px;border-radius:13px;border:0;display:grid;place-items:center;cursor:pointer;color:#F8F2E8;
-  background:linear-gradient(180deg,#8A2231,#5E1120);box-shadow:0 4px 10px rgba(94,17,32,.35),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .15s,filter .15s}
+.cartBtn{position:relative;z-index:4;flex:0 0 auto;width:46px;height:46px;border-radius:13px;border:0;display:grid;place-items:center;cursor:pointer;
+  color:#4E0E19;background:linear-gradient(180deg,#E6C98C 0%,#CFA65A 55%,#B8893A 100%);box-shadow:0 3px 6px -1px rgba(110,70,20,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(110,70,20,.25);transition:transform .15s,filter .15s}
 .cartBtn svg{width:22px;height:22px}
-.cartBtn:hover{filter:brightness(1.12)}
+.cartBtn:hover{filter:brightness(1.07) saturate(1.1)}
 .cartBtn:active{transform:scale(.94)}
-.cartBtn:focus-visible{outline:3px solid #B8893A;outline-offset:3px}
+.cartBtn:focus-visible{outline:3px solid #7A1626;outline-offset:3px}
 .cartBtn[disabled]{background:linear-gradient(180deg,#9b9393,#7d7575);box-shadow:none;cursor:not-allowed;opacity:.75}
 .pcard.sold .shot img{filter:grayscale(.55) drop-shadow(0 10px 12px rgba(40,20,20,.2));opacity:.75}
 .pcard .flag{position:absolute;z-index:2;top:14px;left:14px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.82);
   font:600 12.5px var(--lora,Georgia,serif);letter-spacing:.12em;text-transform:uppercase;color:#7A1626;box-shadow:0 2px 6px rgba(40,20,20,.12)}
-@media (hover:hover){.pcard:hover{transform:translateY(-8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 22px 36px rgba(40,20,20,.26),0 6px 12px rgba(40,20,20,.12)}}
+@media (hover:hover){.pcard:hover{transform:translateY(-8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 16px -6px rgba(40,20,20,.24),0 3px 6px rgba(40,20,20,.1)}}
 .pcard:focus-within{transform:translateY(-8px)}
 @media (prefers-reduced-motion:reduce){.pcard,.cartBtn{transition:none}.pcard:hover,.pcard:focus-within{transform:none}}
 
 /* ---------- carousel ---------- */
 .shopCar{position:relative;margin:0 -22px}
 .prail{--per:1;--gap:16px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--gap)*(var(--per) - 1)) / var(--per));
-  gap:var(--gap);margin:0;padding:16px 22px 30px;list-style:none;overflow-x:auto;overflow-y:hidden;
+  gap:var(--gap);margin:0;padding:18px 22px 26px;list-style:none;overflow-x:auto;overflow-y:hidden;
   scroll-snap-type:x mandatory;scroll-padding-inline:22px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .prail::-webkit-scrollbar{display:none}
 .prail>li{min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
