@@ -24,11 +24,11 @@
 
   /* ---------- mobile menu ---------- */
   const menuBtn = $("menuBtn"), menu = $("menu");
-  menuBtn.addEventListener("click", () => {
+  if (menuBtn && menu) menuBtn.addEventListener("click", () => {
     const open = menu.classList.toggle("open");
     menuBtn.setAttribute("aria-expanded", open);
   });
-  menu.addEventListener("click", (e) => {
+  if (menu) menu.addEventListener("click", (e) => {
     if (e.target.closest("a")) { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
   });
 
@@ -67,7 +67,7 @@
     const opt = o[st.opt];
     $("summary").textContent = `${S[st.svc].n} · ${opt[0]} · ${opt[1]} — ${wk[(first + st.day - 1) % 7]}, Jan ${st.day} · ${times[st.time]}`;
   }
-  document.addEventListener("click", (e) => {
+  if ($("svcs")) document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-svc],[data-opt],[data-day],[data-time],[data-pick]");
     if (!t) return;
     if (t.dataset.svc) { st.svc = +t.dataset.svc; st.opt = 0; }
@@ -77,7 +77,7 @@
     if (t.dataset.time) st.time = +t.dataset.time;
     renderBooking();
   });
-  renderBooking();
+  if ($("svcs")) renderBooking();
 
   /* ---------- services carousel: auto-advances every 5s ---------- */
   const track = $("carTrack");
